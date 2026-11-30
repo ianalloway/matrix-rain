@@ -51,6 +51,7 @@ function App() {
 | `className` | `string` | `'matrix-rain'` | CSS class for the canvas |
 | `style` | `CSSProperties` | `{}` | Inline style override |
 | `respectReducedMotion` | `boolean` | `true` | Honor `prefers-reduced-motion` |
+| `pauseWhenOffscreen` | `boolean` | `true` | Freeze the animation while the canvas is outside the viewport and resume when it scrolls back into view. Requires browser support for IntersectionObserver. |
 | `maxFps` | `number` | `35` | Frame rate cap |
 | `speed` | `number` | `1` | Global fall-speed multiplier |
 | `characters` | `string` | Binary digits and katakana | Alphabet for random rain glyphs, sampled by Unicode code point. An empty string restores the default. |

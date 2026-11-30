@@ -117,6 +117,56 @@ describe('MatrixRain animation lifecycle', () => {
     expect(frames.size).toBe(1);
   });
 
+  it('resumes an offscreen canvas only when it is visible and motion is allowed', () => {
+    const observe = vi.fn();
+    const disconnect = vi.fn();
+    let visibility!: (entries: { isIntersecting: boolean }[]) => void;
+    vi.stubGlobal('IntersectionObserver', class {
+      observe = observe;
+      disconnect = disconnect;
+      constructor(callback: typeof visibility) { visibility = callback; }
+    });
+    mount();
+    expect(observe).toHaveBeenCalledWith(hooks.canvas);
+    visibility([{ isIntersecting: true }, { isIntersecting: false }]);
+    expect(frames.size).toBe(0);
+    expect(clearRect).not.toHaveBeenCalled();
+    documentState.hidden = true;
+    documentState.dispatchEvent(new Event('visibilitychange'));
+    visibility([{ isIntersecting: true }]);
+    expect(frames.size).toBe(0);
+    media.matches = true;
+    documentState.hidden = false;
+    documentState.dispatchEvent(new Event('visibilitychange'));
+    expect(frames.size).toBe(0);
+    media.matches = false;
+    media.dispatchEvent(new Event('change'));
+    visibility([{ isIntersecting: true }]);
+    expect(frames.size).toBe(1);
+    if (typeof cleanup === 'function') cleanup();
+    cleanup = undefined;
+    expect(disconnect).toHaveBeenCalledOnce();
+    visibility([{ isIntersecting: true }]);
+    expect(frames.size).toBe(0);
+  });
+
+  it('can keep drawing offscreen for capture or recording', () => {
+    const observer = vi.fn();
+    vi.stubGlobal('IntersectionObserver', observer);
+    mount({ pauseWhenOffscreen: false });
+    expect(observer).not.toHaveBeenCalled();
+    expect(frames.size).toBe(1);
+  });
+
+  it('keeps animating in a visible tab without IntersectionObserver', () => {
+    vi.stubGlobal('IntersectionObserver', undefined);
+    mount();
+    expect(frames.size).toBe(1);
+    documentState.hidden = true;
+    documentState.dispatchEvent(new Event('visibilitychange'));
+    expect(frames.size).toBe(0);
+  });
+
   it('stops and clears immediately when reduced motion is enabled', () => {
     mount();
     expect(frames.size).toBe(1);

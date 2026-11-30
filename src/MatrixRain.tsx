@@ -58,6 +58,8 @@ export interface MatrixRainProps {
    * Respect prefers-reduced-motion. Default: true
    */
   respectReducedMotion?: boolean;
+  /** Pause when the canvas leaves the viewport. Default: true. */
+  pauseWhenOffscreen?: boolean;
   /**
    * Target frames per second cap. Default: 35
    */
@@ -148,6 +150,7 @@ const MatrixRain = ({
   className = 'matrix-rain',
   style,
   respectReducedMotion = true,
+  pauseWhenOffscreen = true,
   maxFps = 35,
   speed = 1,
   characters = CHARS,
@@ -176,6 +179,8 @@ const MatrixRain = ({
 
     let columns: Column[] = [];
     let animId: number | null = null;
+    let inView = true;
+    let disposed = false;
     let lastTime = 0;
     let cssWidth = window.innerWidth;
     let cssHeight = window.innerHeight;
@@ -199,8 +204,9 @@ const MatrixRain = ({
     };
 
     const updateAnimationState = () => {
+      if (disposed) return;
       const reducedMotion = respectReducedMotion && motionPreference.matches;
-      if (document.hidden || reducedMotion) {
+      if (document.hidden || reducedMotion || !inView) {
         if (animId !== null) cancelAnimationFrame(animId);
         animId = null;
         if (reducedMotion) ctx.clearRect(0, 0, cssWidth, cssHeight);
@@ -289,14 +295,26 @@ const MatrixRain = ({
       ? new ResizeObserver(resize)
       : null;
     observer?.observe(canvas);
+    const visibilityObserver = pauseWhenOffscreen && typeof IntersectionObserver !== 'undefined'
+      ? new IntersectionObserver((entries) => {
+          const latest = entries[entries.length - 1];
+          if (latest) {
+            inView = latest.isIntersecting;
+            updateAnimationState();
+          }
+        })
+      : null;
+    visibilityObserver?.observe(canvas);
     window.addEventListener('resize', resize);
     document.addEventListener('visibilitychange', updateAnimationState);
     motionPreference.addEventListener('change', updateAnimationState);
     updateAnimationState();
 
     return () => {
+      disposed = true;
       if (animId !== null) cancelAnimationFrame(animId);
       observer?.disconnect();
+      visibilityObserver?.disconnect();
       window.removeEventListener('resize', resize);
       document.removeEventListener('visibilitychange', updateAnimationState);
       motionPreference.removeEventListener('change', updateAnimationState);
@@ -311,6 +329,7 @@ const MatrixRain = ({
     trailFade,
     accentProbability,
     respectReducedMotion,
+    pauseWhenOffscreen,
     maxFps,
     speed,
     characters,
