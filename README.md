@@ -6,7 +6,7 @@ Matrix-style digital rain animation for React — HiDPI/retina support, auto-pau
 [![npm](https://img.shields.io/badge/npm-not%20yet%20published-lightgrey?logo=npm)](#install)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![React](https://img.shields.io/badge/React-18%2B-61dafb?logo=react)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript)](https://www.typescriptlang.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-zero-16c784)](#features)
 
 ## Install
