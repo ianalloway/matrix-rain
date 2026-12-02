@@ -9,6 +9,8 @@ Matrix-style digital rain animation for React — HiDPI/retina support, auto-pau
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript)](https://www.typescriptlang.org)
 [![Zero dependencies](https://img.shields.io/badge/dependencies-zero-16c784)](#features)
 
+**[Open the Matrix rain playground](https://ianalloway.github.io/matrix-rain/)** to preview the React component, change its colors and alphabet, and copy the JSX for your own page.
+
 ## Install
 
 > **npm publish pending** — [`@ianalloway/matrix-rain`](https://www.npmjs.com/package/@ianalloway/matrix-rain) is **not** on the registry yet (the unscoped [`matrix-rain`](https://www.npmjs.com/package/matrix-rain) name belongs to an unrelated CLI). Install from GitHub until publish:
