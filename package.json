@@ -58,6 +58,7 @@
   },
   "scripts": {
     "build": "npm run build:esm && npm run build:cjs",
+    "build:demo": "vite build demo --base=./",
     "build:esm": "vite build",
     "build:cjs": "vite build --mode cjs",
     "prepare": "npm run build",

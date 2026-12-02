@@ -1,0 +1,39 @@
+:root { color-scheme: dark; font: 100%/1.5 Inter, system-ui, sans-serif; color: #f0f3f2; background: #101519; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1160px; padding: 0 clamp(18px, 5vw, 64px) 48px; }
+header { padding: 22px 0; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #384247; }
+a { color: inherit; text-underline-offset: 4px; }
+header a:first-child { color: #a6e3be; font: 650 1.15rem "IBM Plex Mono", ui-monospace, monospace; text-decoration: none; }
+main { margin-top: clamp(28px, 5vw, 62px); }
+h1,h2,p { margin: 0; }
+h1 { font-size: clamp(2.35rem, 5.6vw, 4.2rem); line-height: 1.04; letter-spacing: -.055em; }
+.intro { margin: 12px 0 25px; color: #b7c4c4; font-size: 1.05rem; }
+.workbench { display: grid; grid-template-columns: 1fr 270px; background: #1b2227; border: 1px solid #3b464b; border-radius: 14px; overflow: hidden; }
+.preview { position: relative; min-height: 355px; background: #060b10; overflow: hidden; }
+.overlay { position: absolute; inset: 0; display: grid; align-content: center; text-align: center; padding: 24px; color: #b7c4c4; }
+.reduced { display: none; }
+.controls { min-width: 0; padding: 24px; }
+label { display: block; font-weight: 600; margin: 0 0 5px; }
+label:not(:first-child) { margin-top: 18px; }
+output { float: right; color: #a6e3be; }
+select,button { min-height: 40px; border: 1px solid #61716e; border-radius: 6px; font: inherit; }
+select { width: 100%; background: #11181b; padding: 7px; }
+input[type=range] { width: 100%; accent-color: #97dfad; }
+button { padding: 4px 14px; cursor: pointer; color: #dcf4e3; background: #283d33; }
+button:hover { background: #36513f; }
+:focus-visible { outline: 3px solid #a6e3be; outline-offset: 3px; }
+.motion-control { width: 100%; margin-top: 20px; }
+.code { margin: 22px 0; border: 1px solid #3b464b; border-radius: 12px; padding: 16px 22px; }
+.code-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+h2 { font-size: 1.18rem; }
+.copy-status { color: #a6e3be; }
+.copy-status:not(:empty) { display: block; margin: 6px 0 0; }
+pre { overflow-x: auto; margin: 12px 0 0; color: #bad9c8; font: .88rem/1.65 "IBM Plex Mono", ui-monospace, monospace; }
+@media (max-width: 690px) {
+  .workbench { grid-template-columns: 1fr; }
+  .preview { min-height: 270px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reduced { display: grid; }
+  .motion-control,.stopped { display: none; }
+}
